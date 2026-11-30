@@ -1,4 +1,5 @@
 import { getMessages, sendMessage } from './api.js';
+import { connectChat } from './ws.js'; 
 
 const messageInput = document.getElementById('message-input');
 const sendBtn = document.getElementById('send-btn');
@@ -81,6 +82,12 @@ messageInput.addEventListener('keydown', (e) => { // keydown вместо keypre
 loadMessages().catch((error) => {
     console.error(error);
     alert(`Не получилось загрузить сообщения.\n${error.message}`);
+});
+
+// Вебсокет
+connectChat((message) => {
+    renderMessage(message);
+    scrollToBottom();
 });
 
 // --- Смена темы ----
